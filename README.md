@@ -1,18 +1,53 @@
-# Roboflow Excel Sync Automation
+# Roboflow-to-Excel Automation
 
-A Python-based automation system that retrieves images and annotations from Roboflow and synchronizes the data into project-specific 24-zone Excel workbooks.
+A Python automation tool that retrieves image and annotation data from Roboflow and synchronizes it into structured, project-specific Excel workbooks for human review.
 
-## Features
+## Overview
 
-- Connects to Roboflow using API authentication.
-- Retrieves images and annotations with pagination.
-- Supports project selection from the available Roboflow projects.
-- Organizes images into 24 predefined zones (MA1–MD6).
-- Uses full image filenames as unique identifiers.
-- Synchronizes new images while preserving existing human-review records.
-- Detects annotation changes and reports them as warnings.
-- Maintains separate Excel workbooks for different projects.
-- Updates summary formulas across all 24 zones.
+The workflow reduces repetitive manual data preparation while keeping human validation records intact.
+
+## Key Features
+
+- Connects to Roboflow using environment-based API authentication.
+- Retrieves project images and annotations with pagination.
+- Lets the user select the Roboflow project to process.
+- Organizes records across 24 predefined zones (MA1–MD6).
+- Uses the full image filename as a stable unique identifier.
+- Synchronizes newly retrieved images into the relevant workbook.
+- Preserves existing human-review decisions and records.
+- Flags annotation changes for review instead of silently overwriting decisions.
+- Maintains a separate workbook for each selected Roboflow project.
+- Updates workbook summaries across all supported zones.
+
+## Workflow
+
+```text
+Roboflow Workspace
+       |
+       v
+Select Project
+       |
+       v
+Retrieve Images & Annotations
+       |
+       v
+Extract Zone and Image Identifiers
+       |
+       v
+Synchronize Project-Specific Excel Workbook
+       |
+       v
+Human Review and Decision Tracking
+```
+
+## Technology Stack
+
+- Python
+- Roboflow API
+- Requests
+- Pandas
+- OpenPyXL
+- python-dotenv
 
 ## Project Structure
 
@@ -28,59 +63,74 @@ roboflow-excel-sync/
 └── requirements.txt
 ```
 
-## Technologies Used
+## Getting Started
 
-- Python
-- Roboflow API
-- Requests
-- Pandas
-- OpenPyXL
-- Python Dotenv
+### Prerequisites
 
-## Installation
+- Python 3
+- Access to a Roboflow workspace and project
+- A valid Roboflow API key
 
-Install Python 3 and the required dependencies:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/iskandarazahar77-png/roboflow-excel-sync.git
+cd roboflow-excel-sync
+```
+
+### 2. Install dependencies
+
+**Windows PowerShell**
 
 ```powershell
 py -m pip install -r requirements.txt
 ```
 
-## Configuration
+**macOS/Linux**
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Configure environment variables
 
 Create a `.env` file in the project root:
 
-```text
+```env
 ROBOFLOW_API_KEY=your_api_key_here
 ```
 
-Keep your API key private. Never commit the `.env` file to GitHub.
+Keep the `.env` file private. Never commit API keys or workspace credentials.
 
-## Running the Application
+### 4. Run the application
 
-Run the following command from the project root:
+From the project root:
 
-```powershell
-py -m backend.main
+```bash
+python -m backend.main
 ```
 
-The application connects to Roboflow, displays the available projects and prompts the user to select a project for image retrieval and synchronization.
+The application connects to Roboflow, presents the available projects, and prompts you to select the project for synchronization.
 
-## Excel Synchronization Logic
+## Data Integrity
 
-- Uses the full image filename as a unique identifier.
-- Preserves existing image records and human-review decisions.
-- Inserts only new images into the selected project's workbook.
-- Reports annotation changes without overwriting existing review records.
-- Recalculates summary formulas across all 24 zones.
-- Keeps the original Excel template unchanged.
-- Reuses the existing workbook when the same project is selected again.
+The synchronization process is designed around preserving human-review work:
+
+- Existing records are matched using the full image filename.
+- New images are added without replacing existing review decisions.
+- Annotation changes are surfaced as warnings for human attention.
+- Each Roboflow project uses its own workbook.
+- The source Excel template is kept separate from generated workbooks.
+
+Always keep a backup of review workbooks and verify the output before operational use.
 
 ## Security
 
-API credentials, generated Excel workbooks, datasets and other sensitive files are excluded from version control.
+- Store credentials in local environment files.
+- Exclude `.env`, generated workbooks, private datasets, and credentials from version control.
+- Review files before committing to ensure no confidential operational data is included.
 
 ## Author
 
-Iskandar
-
-**Project:** Roboflow Excel Sync Automation
+**Iskandar**  
+Python Automation | Computer Vision Data Workflows | Data Analytics
